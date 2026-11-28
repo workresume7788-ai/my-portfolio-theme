@@ -1,0 +1,75 @@
+<!-- wp:template-part {"slug":"header"} /-->
+
+<style data-wp-block-html="css">
+.back-to-top div{
+ position:absolute;
+ left:50%;
+ top:70vh;
+ height:10px;
+ width:10px;
+ background-color:#666666;
+ border-radius:50%; 
+ transform:rotate(calc((360deg/10)*var(--v))) translate(0,40px);
+ animation:loadingAnim 1s linear calc(0.1s*var(--v)) infinite;
+ opacity:0;
+ z-index:1;
+}
+@keyframes loadingAnim{
+ from{opacity:1;}
+ to{opacity:0;}
+}
+</style>
+
+<script data-wp-block-html="js">
+document.addEventListener("DOMContentLoaded",function(){
+    let elem,i;
+    for(i=0;i<=10;i++){
+      elem=document.createElement("div");
+      elem.style="--v:"+i;
+      document.getElementById("back-to-top").append(elem);
+    }     
+    setTimeout(function(){
+      document.getElementById("back-to-top").classList.toggle("back-to-top");
+    },3000);
+  })
+</script>
+
+<div id="back-to-top" class="back-to-top"></div>
+
+<!-- wp:navigation {"textColor":"custom-color-2","overlay":"navigation-overlay","className":"navbar","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","justifyContent":"center","orientation":"horizontal"}} /-->
+
+<!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"0"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group" style="margin-top:0"><!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"0","bottom":"0"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull" style="padding-top:0;padding-bottom:0"><!-- wp:post-title {"level":1,"align":"full","style":{"elements":{"link":{"color":{"text":"var:preset|color|base"}}},"typography":{"textAlign":"center","fontSize":"2.5rem"},"color":{"background":"#1a365d"},"spacing":{"padding":{"top":"15px","bottom":"15px","left":"15px","right":"15px"},"margin":{"top":"0","bottom":"var:preset|spacing|30"}},"border":{"color":"#0d1b2a","style":"solid","width":"3px"}},"textColor":"base"} /-->
+
+<!-- wp:post-content {"align":"full","style":{"color":{"text":"#1b1b2f"},"elements":{"link":{"color":{"text":"#1b1b2f"}}}},"layout":{"type":"constrained","justifyContent":"left"}} /--></div>
+<!-- /wp:group --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer"} /-->
+
+<style data-wp-block-html="css">
+.back-to-top-btn{  
+  position: fixed;
+  bottom: 20px;
+  left: 90%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #f0bf4c;
+  color: #6a00b0;
+  padding: 10px;  
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;  
+  text-decoration: none;
+  transition: color 0.3s ease;
+  scroll-behavior: smooth;
+}
+.back-to-top-btn:hover, .back-to-top-btn:focus{
+  color: #1b0717;
+}
+</style>
+
+<a href="#back-to-top" class="back-to-top-btn" title="back-to-top"><i class="fa-solid fa-arrow-up"></i></a>
