@@ -157,7 +157,8 @@ if ( ! function_exists( 'portfolio_theme_format_binding' ) ) :
 		}
 	}
 endif;
-function enqueue_local_styles() {
+function enqueue_local_styles() 
+{
     wp_enqueue_style(
         "local-fontawesome",
         get_stylesheet_directory_uri()."/FontAwesome/css/all.min.css",
@@ -165,3 +166,99 @@ function enqueue_local_styles() {
     );
 }
 add_action( "wp_enqueue_scripts", "enqueue_local_styles" );
+add_action( 'after_setup_theme', 'cosw240_bio_setup' );
+
+function cosw240_bio_setup() 
+{
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'editor-styles' );
+	add_editor_style( 'assets/css/bio-page.css' );
+	add_editor_style( 'https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap' );
+	add_editor_style( 'assets/css/reflection-journal.css' );
+}
+
+add_action( 'init', 'cosw240_register_bio_title' );
+
+function cosw240_register_bio_title() 
+{
+	add_post_type_support( 'page', 'custom-fields' );
+	register_post_meta(
+		'page',
+		'cosw240_bio_title',
+		array(
+			'type'              => 'string',
+			'single'            => true,
+			'show_in_rest'      => true,
+			'sanitize_callback' => 'sanitize_text_field',
+			'label'				=> 'Subtitle(new custom field)',
+		)
+	);
+	
+	add_post_type_support( 'post', 'custom-fields' );
+	register_post_meta(
+		'post',
+		'cosw240_bio_title',
+			[		
+			'type'              => 'string',
+			'single'            => true,
+			'show_in_rest'      => true,
+			'sanitize_callback' => 'sanitize_text_field',
+			'label'				=> 'Subtitle(new custom field)',
+			]
+	);
+}
+
+add_action( 'wp_enqueue_scripts', 'cosw240_enqueue_bio_styles' );
+
+function cosw240_enqueue_bio_styles() 
+{
+	if ( ! is_page_template( 'bio-page' ) ) {
+		return;
+	}
+
+	wp_enqueue_style(
+		'cosw240-bio-page',
+		get_theme_file_uri( 'assets/css/bio-page.css' ),
+		array(),
+		filemtime( get_theme_file_path( 'assets/css/bio-page.css' ) )
+	);
+}
+add_action( 'wp_enqueue_scripts', 'cosw240_enqueue_journal_styles' );
+
+function cosw240_enqueue_journal_styles() 
+{ 
+  if ( !is_page_template('reflection-journal' ) ) {
+    return;
+}   wp_enqueue_style(
+		'cosw240-journal-font',
+		'https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap',
+		[]		
+	);
+
+	wp_enqueue_style(
+		'cosw240-reflection-journal',
+		get_theme_file_uri( 'assets/css/reflection-journal.css' ),
+		['cosw240-journal-font'],
+		filemtime( get_theme_file_path( 'assets/css/reflection-journal.css' ) )
+	);
+}
+function register_portfolio_post_type() {
+    $labels = [
+        "name"          => "Portfolio",
+        "singular_name" => "Portfolio Item",
+        "add_new_item"  => "Add New Portfolio",
+        "edit_item"     => "Edit Portfolio",
+        "all_items"     => "All Portfolios",
+	];
+
+    register_post_type( "portfolio", [
+        "labels"       => $labels,
+        "public"       => true,
+        "has_archive"  => true,
+        "show_in_rest" => true,
+        "menu_icon"    => 'dashicons-portfolio',
+        "supports"    => ["author","title", "editor", "thumbnail", "excerpt"],
+        "rewrite"      => ['slug' => 'books'],
+    ] );
+}
+add_action( "init", "register_portfolio_post_type");

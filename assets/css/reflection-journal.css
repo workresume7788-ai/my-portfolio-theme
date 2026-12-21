@@ -1,0 +1,35 @@
+/*Loading new fonts that are stored locally on the same server*/
+@font-face {
+    font-family: "Raleway";
+    src: url("../../fonts/Raleway.ttf") format("TrueType");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Script";
+    src: url("../../fonts/Script.ttf") format("TrueType");
+    font-display: swap;
+}
+/* Reflection Journal: handwritten title */
+.journal-entry .wp-block-post-title{
+    font-family: "Railway", cursive;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #11686c;
+}
+/* Byline: smaller, softer text */
+.journal-entry .wp-block-post-author-name,
+.journal-entry .wp-block-post-date {
+    font-size: 0.9rem;
+    color: #526575;
+}
+/*Add a left border, background color, padding and margin to the post content */
+.journal-entry .wp-block-post-content{
+  background-color: #ebf8ff;
+  border-left: 4px solid #2b6cb0;
+  padding: 20px;
+  margin-top: 20px;
+}
+/*Give the featured image rounded corners*/
+.journal-entry .wp-block-post-featured-image img{
+  border-radius: 12px;
+}

@@ -1,10 +1,13 @@
 <!-- wp:template-part {"slug":"header"} /-->
 
 <style data-wp-block-html="css">
+.back-to-top{
+ position: relative;
+}
 .back-to-top div{
  position:absolute;
  left:50%;
- top:70vh;
+ top:50vh;
  height:10px;
  width:10px;
  background-color:#666666;
@@ -22,7 +25,7 @@
 
 <script data-wp-block-html="js">
 document.addEventListener("DOMContentLoaded",function(){
-    let elem,i;
+    var elem,i;
     for(i=0;i<=10;i++){
       elem=document.createElement("div");
       elem.style="--v:"+i;
@@ -30,13 +33,17 @@ document.addEventListener("DOMContentLoaded",function(){
     }     
     setTimeout(function(){
       document.getElementById("back-to-top").classList.toggle("back-to-top");
-    },3000);
-  })
+    },3000);      
+});
 </script>
 
 <div id="back-to-top" class="back-to-top"></div>
 
 <!-- wp:navigation {"textColor":"custom-color-2","overlay":"navigation-overlay","className":"navbar","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","justifyContent":"center","orientation":"horizontal"}} /-->
+
+<!-- wp:shortcode -->
+[signin]
+<!-- /wp:shortcode -->
 
 <!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"0"}}},"layout":{"type":"constrained"}} -->
 <main class="wp-block-group" style="margin-top:0"><!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"0","bottom":"0"}}},"layout":{"type":"constrained"}} -->

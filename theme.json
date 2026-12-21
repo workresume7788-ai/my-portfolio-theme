@@ -1,5 +1,5 @@
 {
-	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"$schema": "https://schemas.wp.org/wp/7.2/theme.json",
 	"version": 3,
 	"customTemplates": [
 		{
@@ -8,6 +8,13 @@
 				"page"
 			],
 			"title": "Page No Title"
+		},
+		{
+			"name": "bio-page",
+			"postTypes": [
+				"page"
+			],
+			"title": "Bio Page"
 		}
 	],
 	"settings": {
@@ -194,6 +201,36 @@
 					"fontFamily": "\"Playfair Display\"",
 					"name": "Playfair Display",
 					"slug": "playfair-display"
+				},
+				{
+					"fontFace": [
+						{
+							"fontFamily": "Script",
+							"fontStyle": "normal",
+							"fontWeight": "100 900",
+							"src": [
+								"file:./fonts/Script.ttf"
+							]
+						}
+					],
+					"fontFamily": "Script",
+					"name": "Script",
+					"slug": "script"
+				},
+				{
+					"fontFace": [
+						{
+							"fontFamily": "Raleway",
+							"fontStyle": "normal",
+							"fontWeight": "100 900",
+							"src": [
+								"file:./fonts/Raleway.ttf"
+							]
+						}
+					],
+					"fontFamily": "Raleway",
+					"name": "Raleway",
+					"slug": "raleway"
 				}
 			],
 			"fontSizes": [
@@ -638,7 +675,7 @@
 			"background": "#fdf6e3",
 			"text": "var(--wp--preset--color--custom-color-2)"
 		},
-		"css": ".blue{color: blue;} \n.list-item-type{list-style-type: circle;}\n.navbar{    \n    font-size: 0.9rem;\n    user-select: none;\n    width: 100%;\n    margin-bottom: 20px;\n    background-image: linear-gradient(to bottom, rgba(19, 106, 74, 0.5) 0%, rgba(35, 175, 124, 0.5) 50%, rgba(19, 106, 74, 0.5) 100%);    \n    box-shadow: 0 4px 6px rgba(0,0,0,0.2);\n    border-radius: 5px;\n    text-align: center;\n    position:sticky ;\n    top: 0;\n    z-index: 1;\n    backdrop-filter:blur(5px);      \n }\n.navbar:has(.is-menu-open) {\n backdrop-filter:none;\n}\n.wp-block-navigation__responsive-container.is-menu-open .wp-block-group {\n   font-size: 0.9rem;\n    user-select: none;\n    width: 100%;\n    margin-bottom: 20px;\n    background-image: linear-gradient(to right, rgba(19, 106, 74, 0.5) 0%, rgba(35, 175, 124, 0.5) 50%, rgba(19, 106, 74, 0.5) 100%);    \n    box-shadow: 0 4px 6px rgba(0,0,0,0.2);\n    border-radius: 5px;\n    text-align: center;\n}\n.nav-home a, .nav-user a, .nav-briefcase a, .nav-id-card a{\n  display: inline-block;\n  padding: 20px;\n  transition: all 1s;\n}\n.nav-home a:hover, .nav-user a:hover, .nav-briefcase a:hover, .nav-id-card a:hover,\n.nav-home a:focus, .nav-user a:focus, .nav-briefcase a:focus, .nav-id-card a:focus\n{\ntext-decoration: none;\npadding: 20px;\ncolor:white;\nbackground-color: #848080;\nborder-radius: 5px;\noutline: none;\n}\n.nav-home a::before{\n content:\"\\f015  \";\n font-family:\"font awesome 6 pro\";\n color:#6a00b0;\n text-decoration: none;\n transition: all 0.3s;\n}\n.nav-home a:hover::before,\n.nav-home a:focus::before\n{\ncolor:#9d0082;\n}\n.nav-user a::before{\n content:\"\\f007  \";\n font-family:\"font awesome 6 pro\";\n color:#6a00b0;\n transition: all 0.3s;\n}\n.nav-user a:hover::before,\n.nav-user a:focus::before\n{\ncolor:#9d0082;\n}\n.nav-briefcase a::before{\n content:\"\\f0b1  \";\n font-family:\"font awesome 6 pro\";\n color:#6a00b0;\n transition: all 0.3s;\n}\n.nav-briefcase a:hover::before,\n.nav-briefcase a:focus::before\n{\ncolor:#9d0082;\n}\n.nav-id-card a::before{\n content:\"\\f2c2  \";\n font-family:\"font awesome 6 pro\";    \n color:#6a00b0;\n transition: all 0.3s;\n}\n.nav-id-card a:hover::before,\n.nav-id-card a:focus::before\n{\ncolor:#9d0082;\n}\n.regular-link{\n    color: #6a00b0;\n    text-decoration: underline;\n }\n.regular-link:hover,.regular-link:focus {\n    color: #9d0082;\n  }\n.group-sticker{\nposition: relative ;\n}\n.sticker{\n position: absolute ;\n    font-size: 0.8rem;\n    top: -30px;\n    right: -40px;\n    padding: 6px 12px;   \n    background-color: #f2e394;\n    border-radius: 20px;\n    transform: rotate(45deg); \n    box-shadow: 0 2px 5px rgba(0,0,0,0.2); \n    text-align:center;\n}\n@media(max-width:900px){\n  .sticker{\n position: absolute ;\n    font-size: 0.8rem;\n    top: -25px;\n    right: 70px;\n    padding: 6px 12px;   \n    background-color: #f2e394;\n    border-radius: 20px;\n    transform: rotate(45deg); \n    box-shadow: 0 2px 5px rgba(0,0,0,0.2); \n    text-align:center; \n}\n}\n.section {  \n  background-color: white;\n  padding: 30px;\n  margin-bottom: 30px;\n  border-radius: 8px;\n  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);\n}\n.btn-link, .btn-return-link {\n  display: inline-block;\n  background-color: #2b6cb0;\n  color: white;\n  text-decoration: none;\n  padding: 8px 16px;\n  border-radius: 5px;    \n  margin-top: 5px;\n  transition: all 0.3s;\n}\n.btn-return-link{\n  background-color: transparent;\n  color:#6a00b0;\n} \n.btn-link:hover, .btn-link:focus, .btn-return-link:hover, .btn-return-link:focus {\n  background-color: #1a365d;\ncolor:white;\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+		"css": ".blue{color: blue;} \n.list-item-type{list-style-type: circle;}\n.navbar{   \n    font-size: 0.9rem;\n    user-select: none;\n    width: 100%;\n    margin-bottom: 20px;\n    background-image: linear-gradient(to bottom, rgba(19, 106, 74, 0.5) 0%, rgba(35, 175, 124, 0.5) 50%, rgba(19, 106, 74, 0.5) 100%);    \n    box-shadow: 0 4px 6px rgba(0,0,0,0.2);\n    border-radius: 5px;\n    text-align: center;\n    position:sticky ;\n    top: 0;\n    z-index: 1;\n    backdrop-filter:blur(5px);      \n }\n.navbar:has(.is-menu-open){\n    backdrop-filter:none;\n}\n.wp-block-navigation__responsive-container.is-menu-open .wp-block-group {\n   font-size: 0.9rem;\n    user-select: none;\n    width: 100%;\n    margin-bottom: 20px;\n    background-image: linear-gradient(to right, rgba(19, 106, 74, 0.5) 0%, rgba(35, 175, 124, 0.5) 50%, rgba(19, 106, 74, 0.5) 100%);    \n    box-shadow: 0 4px 6px rgba(0,0,0,0.2);\n    border-radius: 5px;\n    text-align: center;\n}\n.nav-home a, .nav-user a, .nav-briefcase a, .nav-id-card a{\n  display: inline-block;\n  padding: 20px;\n  transition: all 1s;\n}\n.nav-home a:hover, .nav-user a:hover, .nav-briefcase a:hover, .nav-id-card a:hover,\n.nav-home a:focus, .nav-user a:focus, .nav-briefcase a:focus, .nav-id-card a:focus\n{\ntext-decoration: none;\npadding: 20px;\ncolor:white;\nbackground-color: #848080;\nborder-radius: 5px;\noutline: none;\n}\n.nav-home a::before{\n content:\"\\f015  \";\n font-family:\"font awesome 6 pro\";\n color:#6a00b0;\n text-decoration: none;\n transition: all 0.3s;\n}\n.nav-home a:hover::before,\n.nav-home a:focus::before\n{\ncolor:#9d0082;\n}\n.nav-user a::before{\n content:\"\\f007  \";\n font-family:\"font awesome 6 pro\";\n color:#6a00b0;\n transition: all 0.3s;\n}\n.nav-user a:hover::before,\n.nav-user a:focus::before\n{\ncolor:#9d0082;\n}\n.nav-briefcase a::before{\n content:\"\\f0b1  \";\n font-family:\"font awesome 6 pro\";\n color:#6a00b0;\n transition: all 0.3s;\n}\n.nav-briefcase a:hover::before,\n.nav-briefcase a:focus::before\n{\ncolor:#9d0082;\n}\n.nav-id-card a::before{\n content:\"\\f2c2  \";\n font-family:\"font awesome 6 pro\";    \n color:#6a00b0;\n transition: all 0.3s;\n}\n.nav-id-card a:hover::before,\n.nav-id-card a:focus::before\n{\ncolor:#9d0082;\n}\n.regular-link{\n    color: #6a00b0;\n    text-decoration: underline;\n }\n.regular-link:hover,.regular-link:focus {\n    color: #9d0082;\n  }\n.group-sticker{\nposition: relative ;\n}\n.sticker{\n position: absolute;\n    font-size: 0.8rem;\n    top: -30px;\n    right: -40px;\n    padding: 6px 12px;   \n    background-color: #f2e394;\n    border-radius: 20px;\n    transform: rotate(45deg); \n    box-shadow: 0 2px 5px rgba(0,0,0,0.2); \n    text-align:center;\n}\n@media(max-width:900px){\n  .sticker{\n position: absolute ;\n    font-size: 0.8rem;\n    top: -25px;\n    right: 70px;\n    padding: 6px 12px;   \n    background-color: #f2e394;\n    border-radius: 20px;\n    transform: rotate(45deg); \n    box-shadow: 0 2px 5px rgba(0,0,0,0.2); \n    text-align:center; \n}\n}\n.section {  \n  background-color: white;\n  padding: 30px;\n  margin-bottom: 30px;\n  border-radius: 8px;\n  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);\n}\n.btn-link, .btn-return-link {\n  display: inline-block;\n  background-color: #2b6cb0;\n  color: white;\n  text-decoration: none;\n  padding: 8px 16px;\n  border-radius: 5px;    \n  margin-top: 5px;\n  transition: all 0.3s;\n}\n.btn-return-link{\n  background-color: transparent;\n  color:#6a00b0;\n} \n.btn-link:hover, .btn-link:focus, .btn-return-link:hover, .btn-return-link:focus {\n  background-color: #1a365d;\ncolor:white;\n}\n.time-estimator{   \n    width:30%;\n    font-size: 0.8rem;\n    padding: 6px 12px;   \n    background-color: #f2e394;\n    border-radius: 20px;   \n    box-shadow: 0 2px 5px rgba(0,0,0,0.2); \n    text-align:center;\n}\n.time-estimator::before{\n     content:\"\\f017  \";\n     font-family:\"font awesome 6 pro\";\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
 		"elements": {
 			"button": {
 				":focus": {
